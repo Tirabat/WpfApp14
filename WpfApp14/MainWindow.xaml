@@ -1,39 +1,62 @@
 ﻿<Window x:Class="WpfApp14.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:WpfApp6"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        xmlns:local="clr-namespace:WpfApp14"
+        Title="MainWindow" Height="600" Width="800">
     <Grid>
         <StackPanel VerticalAlignment="Center" Width="300" x:Name="loginPanel" Visibility="Visible">
-            <TextBlock Text="Введите логин" FontSize="25" HorizontalAlignment="Center"></TextBlock>
-            <TextBox HorizontalContentAlignment="Center" FontSize="20" x:Name="loginInput"></TextBox>
-            <TextBlock Text="Введите пароль" FontSize="25" HorizontalAlignment="Center"></TextBlock>
-            <TextBox HorizontalContentAlignment="Center" FontSize="20" x:Name="passwordInput"></TextBox>
+            <TextBlock Text="Введите логин"  FontSize="25" HorizontalAlignment="Center"/>
+            <TextBox HorizontalContentAlignment="Center" FontSize="20" x:Name="loginInput"/>
+            <TextBlock Text="Введите пароль" FontSize="25" HorizontalAlignment="Center"/>
+            <TextBox HorizontalContentAlignment="Center" FontSize="20" x:Name="passwordInput"/>
             <Button Click="LoginBtn_Click" FontSize="30">Войти</Button>
-            <TextBlock x:Name="loginStatus" FontSize="25" HorizontalAlignment="Center"></TextBlock>
+            <TextBlock x:Name="loginStatus" FontSize="25" HorizontalAlignment="Center"/>
             <Button Click="create_Btn" FontSize="30">создать акаунт</Button>
         </StackPanel>
+
         <StackPanel x:Name="userPanel" VerticalAlignment="Center" Width="600" Visibility="Hidden">
-            <TextBlock x:Name="pinnedTitle" FontSize="25" HorizontalAlignment="Center"></TextBlock>
-            <TextBlock x:Name="pinnedBooks" FontSize="25" HorizontalAlignment="Center"></TextBlock>
-            <StackPanel x:Name="adminSection" Orientation="Horizontal" HorizontalAlignment="Center">
-                <TextBlock x:Name="adminBooks" FontSize="25" HorizontalAlignment="Center"></TextBlock>
+            <TextBlock x:Name="pinnedTitle" FontSize="25" HorizontalAlignment="Center"/>
+            <TextBlock x:Name="pinnedBooks" FontSize="22" HorizontalAlignment="Center"/>
+
+            <TextBlock Text="Ассортимент магазина:" FontSize="22"
+                       HorizontalAlignment="Center" Margin="0,10,0,5"/>
+            <ListBox x:Name="booksListBox" Height="150" FontSize="16"
+                     SelectionChanged="BooksList_SelectionChanged"/>
+
+            <Button Content="Обновить" FontSize="20"
+                    Click="RefreshBooks_Click" Margin="0,5"/>
+
+            <StackPanel x:Name="employeePanel" Visibility="Collapsed">
+                <TextBlock Text="--- Управление книгами (Сотрудник) ---"
+                           FontSize="20" HorizontalAlignment="Center" Margin="0,10,0,5"/>
+
+                <TextBlock Text="Название" FontSize="16"/>
+                <TextBox x:Name="bookTitleInput" FontSize="16"/>
+
+                <TextBlock Text="Автор" FontSize="16"/>
+                <TextBox x:Name="bookAuthorInput" FontSize="16"/>
+
+                <TextBlock Text="Цена" FontSize="16"/>
+                <TextBox x:Name="bookPriceInput" FontSize="16"/>
+
+                <Button Content="Добавить книгу"      FontSize="18" Click="AddBook_Click"    Margin="0,5"/>
+                <Button Content="Сохранить изменения" FontSize="18" Click="UpdateBook_Click" Margin="0,5"/>
+                <Button Content="Очистить форму"      FontSize="16" Click="ClearForm_Click"  Margin="0,5"/>
             </StackPanel>
-            <Button Content="Выйти" FontSize="25" Click="Exit"></Button>
+
+            <Button Content="Выйти" FontSize="25" Click="Exit" Margin="0,10,0,0"/>
         </StackPanel>
+
         <StackPanel x:Name="registerPanel" VerticalAlignment="Center" Width="300" Visibility="Hidden">
-            <TextBlock Text="Введите логин" FontSize="25" HorizontalAlignment="Center"></TextBlock>
-            <TextBox HorizontalContentAlignment="Center" FontSize="20" x:Name="registerLoginInput"></TextBox>
-            <TextBlock Text="Введите пароль" FontSize="25" HorizontalAlignment="Center"></TextBlock>
-            <TextBox HorizontalContentAlignment="Center" FontSize="20" x:Name="registerPasswordInput"></TextBox>
-            <TextBlock Text="Введите возраст" FontSize="25" HorizontalAlignment="Center"></TextBlock>
-            <TextBox HorizontalContentAlignment="Center" FontSize="20" x:Name="registerAgeInput"></TextBox>
+            <TextBlock Text="Введите логин"  FontSize="25" HorizontalAlignment="Center"/>
+            <TextBox HorizontalContentAlignment="Center" FontSize="20" x:Name="registerLoginInput"/>
+            <TextBlock Text="Введите пароль" FontSize="25" HorizontalAlignment="Center"/>
+            <TextBox HorizontalContentAlignment="Center" FontSize="20" x:Name="registerPasswordInput"/>
+            <TextBlock Text="Введите возраст" FontSize="25" HorizontalAlignment="Center"/>
+            <TextBox HorizontalContentAlignment="Center" FontSize="20" x:Name="registerAgeInput"/>
             <Button Click="create" FontSize="30">создать</Button>
-            <TextBlock x:Name="registerStatus" FontSize="25" HorizontalAlignment="Center"></TextBlock>
-            <Button Content="Выйти" FontSize="25" Click="Exit"></Button>
+            <TextBlock x:Name="registerStatus" FontSize="20" HorizontalAlignment="Center"/>
+            <Button Content="Выйти" FontSize="25" Click="Exit"/>
         </StackPanel>
     </Grid>
 </Window>
